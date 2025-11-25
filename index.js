@@ -3,7 +3,7 @@
 const express = require("express");
 const app = express();
 
-// Dane przechowywane w pliku JS
+
 let categories = ["funnyJoke", "lameJoke"];
 
 let funnyJoke = [
@@ -32,18 +32,18 @@ let lameJoke = [
   },
 ];
 
-// Mapowanie kategorii na listy dowcipów
+
 const jokesMap = {
   funnyJoke: funnyJoke,
   lameJoke: lameJoke,
 };
 
-// Endpoint 1: zwraca listę kategorii
+
 app.get("/jokebook/categories", (req, res) => {
   res.json(categories);
 });
 
-// Endpoint 2: zwraca losowy dowcip z wybranej kategorii
+
 app.get("/jokebook/joke/:category", (req, res) => {
   const category = req.params.category;
 
@@ -56,6 +56,18 @@ app.get("/jokebook/joke/:category", (req, res) => {
   const randomJoke = jokes[randomIndex];
 
   res.json(randomJoke);
+});
+
+app.get("/jokebook/jokes/:category", (req, res) => {
+  const category = req.params.category;
+
+  if (!categories.includes(category)) {
+    return res.status(400).json({ error: `no jokes for category ${category}` });
+  }
+
+  const jokes = jokesMap[category];
+
+  res.json(jokes);
 });
 
 const PORT = process.env.PORT || 3000;
